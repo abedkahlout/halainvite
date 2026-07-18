@@ -1,0 +1,1352 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playwrite+AU+TAS:wght@100..400&display=swap');
+/* إعدادات الألوان والخطوط بناءً على الصور */
+:root {
+    --bg-main: #FAEAC9;
+    --text-main: #7E5E38;
+    --text-dark: #433026;
+
+    --gold-accent: #C8A256;
+    --gold-hover: #D7B46C;
+
+    --card-bg: rgba(255,255,255,.55);
+    --border-color: rgba(126,94,56,.18);
+
+    --accent-pink: #C48A7A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    outline: none !important;
+    box-sizing: border-box;
+}
+/* تنسيقات الـ body الأساسية بدون صورة الخلفية */
+body {
+    font-family: 'Tajawal', sans-serif; /* خط متناسق مع التصميم الحديث */
+    color: var(--text-main);
+    overflow-x: hidden !important;
+    background-color: #f6f4ef; /* لون احتياطي في حال تأخر الصورة */
+    margin: 0; /* تأكد من إزالة الهوامش الافتراضية */
+    padding: 0;
+}
+
+/* العنصر الوهمي لإضافة وتثبيت صورة الخلفية بشكل متوافق مع الآيفون */
+body::before {
+    content: "";
+    position: fixed; /* هذا هو البديل الفعال لـ background-attachment: fixed */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh; /* لتغطية ارتفاع الشاشة بالكامل */
+    background-image: url('hero-poster.jpg'); /* ربط صورة الخلفية الخاصة بك */
+    background-size: cover;
+    background-position: center; /* توسيط الصورة لتظهر بشكل متناسق */
+    background-repeat: no-repeat;
+    z-index: -1; /* إرسال الصورة للخلف حتى لا تغطي المحتوى والنصوص */
+}
+/* ضبط اتجاه الأسماء الإنجليزية لضمان صحة المحاذاة لليسار */
+.hero-names {
+    text-align: center;
+    direction: ltr; 
+}
+.main-wrapper {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+}
+/* تغليف الاسم واللقب لترتيبهم عمودياً */
+.name-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* محاذاة اللقب لليسار */
+    width: fit-content;
+    margin: 0 auto; /* تمركز كتلة الاسم في منتصف الشاشة */
+}
+
+/* تنسيق الألقاب (Mr & Mrs) */
+.title-prefix {
+    font-size: 0.45em;
+    color: #322b3b; /* اللون الذهبي */
+  font-family: "Dancing Script", cursive !important;
+    font-style: italic;
+    font-weight: normal;
+    margin-bottom: -5px; /* تقليل المسافة بين اللقب والاسم (يمكنك تعديل الرقم) */
+    margin-left: 2px; /* إزاحة دقيقة ليتوافق اللقب مع بداية الحرف الأول */
+}
+
+/* تنسيق المسافة حول علامة & */
+.ampersand-wrapper {
+    display: block;
+    margin: 10px 0;
+}
+
+.ampersand {
+    font-size: 0.8em;
+    color: #c5a880;
+}
+
+.story-intro {
+    position: absolute;
+    top: -125px;
+    width: 100%;
+    text-align: center;
+
+    color: #141008;
+    font-family: "Amiri", serif;
+    font-size: 1.45rem;
+    line-height: 1.8;
+
+    opacity: 0;
+    animation: introFade 2s ease forwards;
+    animation-delay: 0.8s;
+
+    text-shadow: 0 1px 8px rgba(255,255,255,0.8);
+}
+
+
+@keyframes introFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-15px);
+    }
+}
+
+/* شاشة البداية */
+.curtain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999; /* فوق كل شيء */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+/* إعدادات الستارة الزجاجية المشتركة */
+.curtain-right, .curtain-left {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    
+    /* 1. شفافية عالية جداً: لون مائل للأبيض الدافئ (الذهبي) مع عتامة منخفضة جداً (8%) */
+    background: rgba(255, 250, 235, 0.08); 
+    
+    /* 2. ضبابية ناعمة: تم تقليلها إلى 8px لتسمح برؤية التفاصيل الخلفية بوضوح أكبر */
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px); /* لدعم متصفح سفاري وأجهزة آبل */
+    
+    /* 3. إطار خفيف جداً يحيط بالزجاج مع لمعة ذهبية باهتة */
+    border: 1px solid rgba(255, 235, 150, 0.15); 
+    
+    transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+    z-index: 50;
+    will-change: transform;
+}
+
+/* تحديد موقع الستارة اليسرى */
+.curtain-left {
+    left: 0;
+    transform-origin: left center;
+    /* إبراز حافة الزجاج عند منطقة التقاء الستارتين بلمعة ذهبية واضحة وناعمة */
+    border-right: 1px solid rgba(255, 235, 150, 0.35); 
+    /* ظل خارجي بلون دافئ (بدل الأسود) لإعطاء تأثير البريق، وظل داخلي لتعزيز لمعة الزجاج */
+    box-shadow: 5px 0 25px rgba(218, 165, 32, 0.08), inset -5px 0 15px rgba(255, 235, 150, 0.05); 
+}
+
+/* تحديد موقع الستارة اليمنى */
+.curtain-right {
+    right: 0;
+    transform-origin: right center;
+    /* إبراز حافة الزجاج عند منطقة التقاء الستارتين بلمعة ذهبية واضحة وناعمة */
+    border-left: 1px solid rgba(255, 235, 150, 0.35); 
+    /* ظل خارجي بلون دافئ، وظل داخلي لتعزيز لمعة الزجاج */
+    box-shadow: -5px 0 25px rgba(218, 165, 32, 0.08), inset 5px 0 15px rgba(255, 235, 150, 0.05);
+}
+
+/* الدائرة المركزية (الزر) */
+.entry-button-wrapper {
+    position: relative;
+    z-index: 10000;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.entry-circle {
+    width: 180px;
+    height: 180px;
+    background: #fcfaf6;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08), inset 0 0 15px rgba(140, 136, 119, 0.05);
+    border: 1px solid rgba(140, 136, 119, 0.2);
+    position: relative;
+}
+
+/* غصن الزينة (يمكن استبداله بصورة صغيرة) */
+.circle-foliage {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('leaves-frame.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+}
+
+.entry-names {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 1.4rem;
+    color: #6b695e;
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+.entry-open {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #a9a494;
+    border-top: 1px solid #e6e4dc;
+    padding-top: 5px;
+}
+
+/* كلاس الفتح (يتم إضافته بواسطة JS) */
+.curtain-opened .curtain-left { 
+    transform: translateX(-100%); 
+}
+
+.curtain-opened .curtain-right { 
+    transform: translateX(100%) rotateY(180deg); /* تم دمج الإزاحة مع الانعكاس هنا */
+}
+
+.curtain-opened .entry-button-wrapper { 
+    opacity: 0; 
+    visibility: hidden; 
+    transform: scale(1.5); 
+}
+
+/* حاوية التطبيق لتنظيم العرض على الشاشات الكبيرة */
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 20px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+}
+/* حاوية التطبيق */
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 20px 120px; 
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+}
+
+/* ... (باقي الكود الخاص بالبطاقات والتقويم وشريط التنقل يبقى كما هو في الرد السابق) ... */
+
+
+/* =========================================
+   الكلاسات المساعدة (Utility Classes) المضافة
+========================================== */
+
+
+
+/* ملاحظة: علامة \ موجودة لتخطي الأقواس المربعة لتعمل ككلاس CSS صحيح */
+.max-w-\[393px\] {
+    max-width: 393px;
+}
+
+
+/* العناوين المشتركة */
+.section-title {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* 1. الرئيسية */
+.hero {
+    height: 80vh;
+    margin: 0 auto;
+    text-align: center;
+    padding: 40px 20px 120px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+
+}
+.hero-subtitle {
+ font-size: 1.7rem;
+    font-weight: 500;
+    
+    margin-top: 70px;
+    margin-bottom: 50px;
+}
+.hero-names {
+    font-size: 3.5rem;
+    color: var(--text-dark);
+    line-height: 1;
+    font-weight: 700;
+    font-family: 'Dancing Script', cursive !important;
+}
+/* =========================================
+   12. إشارة السحب للأسفل (Scroll Indicator)
+========================================== */
+
+/* تعديل بسيط على الحاوية الرئيسية للشاشة الأولى */
+.hero {
+    position: relative; /* ضروري جداً لتثبيت الإشارة بالأسفل */
+}
+
+/* تنسيق الإشارة وتثبيتها أسفل الشاشة */
+.scroll-indicator {
+    position: absolute;
+    bottom: -20px; /* المسافة من أسفل الشاشة الأولى */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #a9a494; /* اللون الزيتي/الترابي الفاتح */
+    opacity: 0.8;
+    /* تفعيل حركة النبض (Bounce) بشكل مستمر */
+    animation: bounce 2s infinite ease-in-out; 
+}
+
+.scroll-indicator .text {
+       font-size: 0.95rem;
+    margin-bottom: 5px;
+    color: #1b011c;
+    letter-spacing: 1px;
+    font-weight: 500;
+    background: #ffffffb3;
+    padding: 5px;
+    border-radius: 5px;
+
+}
+
+
+.scroll-indicator .icon {
+    font-size: 1.4rem;
+}
+
+/* صانع الحركة (Keyframes) للنبض صعوداً ونزولاً */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translate(-50%, 0);
+    }
+    40% {
+        transform: translate(-50%, -8px); /* الارتفاع للأعلى */
+    }
+    60% {
+        transform: translate(-50%, -4px); /* ارتداد خفيف */
+    }
+}
+.ampersand {
+    font-size: 2.5rem;
+    color: var(--text-main);
+}
+.hero-date {
+    margin-top: 50px;
+    font-size: 1.2rem;
+}
+
+/* 2. بطاقة الترحيب */
+.welcome-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    width: 100%;
+}
+.bismillah {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+.welcome-text {
+    line-height: 2.2;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+.welcome-names {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
+
+/* 3. الموقع والتقويم */
+.location-section {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.location-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+.location-address {
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.calendar-card {
+    background: #fff;
+    width: 80%;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+.calendar-rings {
+    position: absolute;
+    top: -10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 40px;
+}
+.ring {
+    width: 25px;
+    height: 35px;
+    border: 3px solid rgba(255,255,255,0.6);
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+.calendar-header {
+    background:  #b09a65; /* اللون الزيتي/البني لترويسة التقويم */
+    color: #fff;
+    border-radius: 20px 20px 0 0;
+    padding: 25px 20px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+.calendar-header .month {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.calendar-body {
+    padding: 20px;
+    border-radius: 0 0 20px 20px;
+}
+.big-day {
+    font-size: 5rem;
+    color: #a9a494;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+.day-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    width: 50%;
+    margin: 0 auto 10px;
+}
+.save-date-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 10px 30px;
+    border-radius: 25px;
+    color: var(--text-main);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* 4. العد التنازلي */
+
+/* الحاوية الرئيسية لقسم العد التنازلي */
+.countdown-section {
+    width: 100%;
+    /* خلفية مزخرفة بيضاء ناعمة مشابهة للصورة */
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+/* عنوان القسم "العد التنازلي" */
+.countdown-section .section-title {
+    font-size: 1.1rem;
+    color: #8c8877; /* نفس اللون الترابي */
+    text-align: center;
+    margin-bottom: 25px; /* مسافة إضافية */
+    font-weight: 500;
+}
+
+/* الحاوية الأفقي للمربعات الأربعة */
+.countdown-boxes {
+    display: flex;
+    justify-content: center; /* تمركز أفقي مثالي */
+    gap: 15px; /* مسافة بين المربعات */
+    padding: 10px;
+}
+
+/* نمط المربعات الفردية (الأيام، الساعات، الدقائق، الثواني) */
+.countdown-boxes .box {
+    /* تصميم Neumorphic ناعم للمربعات */
+    background-color: #fcfaf6; /* لون البطاقات العاجي */
+    border-radius: 20px;
+    padding: 20px 10px;
+    text-align: center;
+    flex: 1; /* توزيع متساوي */
+    max-width: 90px; /* تحديد عرض أقصى */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* تأثير Neumorphism: ظلال ناعمة وإبرازات دقيقة */
+    box-shadow: 
+        6px 6px 12px #e3e1da, /* ظل داكن ناعم */
+        -6px -6px 12px #ffffff; /* إبراز فاتح ناعم */
+    transition: transform 0.2s ease-in-out; /* تأثير تفاعلي خفيف عند التمرير */
+}
+
+/* تأثير عند تمرير المؤشر */
+.countdown-boxes .box:hover {
+    transform: translateY(-3px);
+}
+
+/* نمط الأرقام الكبيرة */
+.countdown-boxes .num {
+    display: block;
+    font-size: 2rem; /* حجم أكبر */
+    font-weight: bold;
+    color: #6b695e; /* لون أغمق للنصوص */
+    line-height: 1.1;
+    margin-bottom: 5px; /* مسافة قبل التسمية */
+}
+
+/* نمط التسميات العربية (أيام، ساعات، إلخ) */
+.countdown-boxes .label {
+    display: block;
+    font-size: 0.8rem;
+    color: #8c8877; /* اللون الترابي */
+    font-weight: normal;
+    text-align: center;
+}
+.countdown-section {
+    width: 100%;
+}
+.countdown-boxes {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.countdown-boxes .box {
+    background: var(--card-bg);
+    flex: 1;
+    padding: 15px 5px;
+    border-radius: 15px;
+    text-align: center;
+}
+.countdown-boxes .num {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+.countdown-boxes .label {
+    font-size: 0.8rem;
+}
+/* =========================================
+   5. البرنامج (تصميم زجاجي ملكي متناسق)
+========================================== */
+.timeline-section {
+    width: 100%;
+    background: rgba(255, 252, 247, 0.65);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(126, 94, 56, 0.12);
+    border-radius: 25px;
+
+    padding: 40px 25px;
+    box-shadow: 0 15px 35px rgba(75, 52, 40, 0.08);
+
+    margin-top: 20px;
+}
+
+.timeline-section .section-title {
+    color: var(--text-dark);
+    margin-bottom: 45px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    bottom: -15px;
+    width: 2px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--gold-accent),
+        transparent
+    );
+
+    opacity: .45;
+    transform: translateX(-50%);
+}
+/* =========================================
+   5. البرنامج (تصميم زجاجي ملكي متناسق)
+========================================== */
+
+.timeline-section {
+    width: 100%;
+    /* تأثير الزجاج المتناسق مع اللون البنفسجي */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 40px 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+}
+
+.timeline-section .section-title {
+    color: var(--text-dark);
+    margin-bottom: 45px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.timeline {
+    position: relative;
+    padding: 0;
+    margin: 0 auto;
+}
+
+/* الخط المركزي الفاصل - لمسة ذهبية ناعمة */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    bottom: -15px;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--gold-color, #D4AF37), transparent);
+    opacity: 0.4;
+    transform: translateX(-50%);
+}
+
+/* =========================================
+   تصميم النقطة المتحركة مع التمرير (Scroll Tracker)
+========================================== */
+.scroll-tracker-dot {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: var(--gold-accent);
+    border-radius: 50%;
+    z-index: 3;
+        box-shadow: 0 0 18px rgba(200,162,86,.55);
+
+    transition: top 0.1s ease-out; /* لجعل حركة النزول سلسة جداً */
+    display: none; /* سيقوم كود الجافاسكريبت بإظهارها */
+}
+
+/* حاوية كل حدث */
+.timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 45px;
+    position: relative;
+    width: 100%;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.timeline-item:last-child {
+    margin-bottom: 10px;
+}
+
+/* النقطة الثابتة في المنتصف - تصميم جوهرة */
+.timeline-item .dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: var(--text-main);
+    border-radius: 50%;
+    z-index: 2;
+    border: 3px solid rgba(255,252,247,.95);
+    box-shadow: 0 0 15px rgba(126,94,56,.25);
+    transition: all 0.3s ease;
+}
+
+/* النقطة النشطة (Active) - توهج ملكي */
+/* تم تصحيح هذا السطر ليعمل التوهج بشكل صحيح */
+.timeline-item.active .dot{
+    width:18px;
+    height:18px;
+
+    background: var(--gold-accent);
+
+    border:4px solid rgba(255,252,247,.95);
+
+    box-shadow:0 0 20px rgba(200,162,86,.45);
+
+    animation:pulse-gold 2s infinite;
+}
+
+@keyframes pulse-gold{
+    0%{
+        box-shadow:0 0 0 0 rgba(200,162,86,.6);
+    }
+    70%{
+        box-shadow:0 0 0 12px rgba(200,162,86,0);
+    }
+    100%{
+        box-shadow:0 0 0 0 rgba(200,162,86,0);
+    }
+}
+/* محتوى الحدث */
+.timeline-item .content {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+
+/* اسم الحدث (يمين) */
+.timeline-item .content .event-name {
+    flex: 1;
+    text-align: left; /* إذا كانت الصفحة RTL، قد تحتاج لجعلها right */
+    padding-left: 30px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark, #74517B);
+    transition: color 0.3s ease;
+}
+
+/* حاوية الوقت */
+.timeline-item .content .time-container {
+    flex: 1;
+    text-align: right; /* إذا كانت الصفحة RTL، قد تحتاج لجعلها left */
+    padding-right: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* وقت وتاريخ الحدث */
+.timeline-item .content .event-time {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #666;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* تحسين التفاعل عند المرور */
+.timeline-item:hover {
+    transform: scale(1.02);
+}
+
+.timeline-item:hover .event-name {
+    color: var(--gold-color, #D4AF37);
+}
+/* 6. تفاصيل الحفل - نسخة مطورة بتأثير زجاجي (Glassmorphism) */
+.details-section {
+    width: 100%;
+    padding: 10px;
+}
+
+.details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.detail-item {
+    /* تأثير الزجاج الأساسي */
+    background: rgba(255, 255, 255, 0.1); /* خلفية بيضاء شفافة جداً */
+    backdrop-filter: blur(10px); /* تأثير التغبيش خلف العنصر */
+    -webkit-backdrop-filter: blur(10px); /* دعم متصفحات Safari */
+    
+    /* حدود ناعمة تعطي إيحاء بحواف الزجاج */
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    
+    padding: 18px 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    /* ظل ناعم لإعطاء عمق */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+    
+    /* حركة خفيفة عند التفاعل */
+    transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    border-color: var(--text-dark); /* استخدام اللون البنفسجي عند المرور */
+}
+
+.detail-item .bullet {
+    width: 10px;
+    height: 10px;
+    background: var(--gold-color, #D4AF37); /* استخدام اللون الذهبي للنقاط لزيادة الفخامة */
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); /* توهج خفيف للنقطة */
+}
+
+/* 7. الخاتمة */
+.closing-message {
+    text-align: center;
+    line-height: 2;
+    font-size: 1.1rem;
+}
+.closing-message .highlight {
+    margin-top: 15px;
+    color: var(--text-dark);
+}
+
+/* تنسيق النقطة المتحركة مع السكرول */
+.scroll-tracker-dot {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: var(--gold-accent);
+    border-radius: 50%;
+    z-index: 3; /* لضمان ظهورها فوق الخط المركزي */
+    box-shadow: 0 0 18px rgba(200, 162, 86, .55);
+ transition: top 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
+    display: none;}
+/* =========================================
+   تنسيق الملاحظات أسفل البرنامج
+========================================== */
+.timeline-notes {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* خط فاصل ناعم */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.note-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.note-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-2px);
+}
+
+.note-icon {
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.note-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: var(--text-main, #333);
+}
+
+.note-text strong {
+    color: var(--text-dark, #74517B); /* اللون البنفسجي للمسمى */
+    font-weight: 600;
+}
+
+.note-details {
+    color: #666;
+}
+
+/* تنسيق خاص بملاحظة الـ Private لتبدو مميزة */
+.private-note {
+    border-right: 3px solid var(--gold-color, #D4AF37); /* حافة ذهبية جانبية */
+}
+
+.note-details.badge {
+    background: var(--gold-accent);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(116, 81, 123, 0.2);
+}
+/* 8. لحظات الحفل والفوتر */
+
+.video-placeholder {
+    position: relative;
+    height: 420px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.story-img {
+    width: 100%;
+    height: 200%;
+    object-fit: cover;
+}
+
+/* طبقة فوق الصورة */
+.poem-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.15),
+        rgba(190, 159, 73, 0.65)
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.poem-overlay p {
+    color: #fff;
+    font-family: "tajwal", serif ;
+    font-size: 1.5rem;
+    line-height: 2;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.moments-section {
+    width: 100%;
+    text-align: center;
+}
+.video-placeholder {
+    background: #111;
+    color: #fff;
+    height: 420px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    font-family: serif;
+}
+.attendance-stats {
+    margin-bottom: 30px;
+}
+.stat-number {
+    font-size: 3rem;
+    color: var(--text-dark);
+    line-height: 1;
+    border-bottom: 1px solid var(--border-color);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+.message-bubble {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 20px;
+    color: var(--text-dark);
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 30px;
+    width: 100%;
+}
+.footer-names { font-weight: bold; font-size: 1.2rem; color: var(--text-dark); }
+.footer-heart { margin: 10px 0; }
+.bottom-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 420px;
+    background: rgba(246, 244, 238, 0.85); /* لون بيج شفاف */
+    backdrop-filter: blur(15px); /* تأثير الزجاج المصنفر */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.6); /* إطار أبيض خفيف جداً */
+    border-radius: 40px; /* شكل كبسولة */
+    display: flex;
+    justify-content: space-around; /* توزيع متساوي للعناصر */
+    align-items: center;
+    padding: 10px 5px 8px; /* مسافات داخلية */
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* ظل ناعم للشريط */
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #8c8877; /* اللون الترابي للنصوص */
+    font-size: 0.65rem;
+    font-weight: 500;
+    gap: 6px;
+    flex: 1; /* إعطاء مساحة متساوية لكل عنصر */
+}
+
+/* تنسيق الدوائر التي تحتوي على الأيقونات العادية */
+.nav-item:not(.center-action) .icon {
+    width: 42px;
+    height: 42px;
+    background-color: #ebe7dd; /* لون الدائرة الرمادي/بيج الفاتح */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+/* زر الكاميرا الذهبي في المنتصف */
+.center-action {
+    transform: translateY(-8px); /* رفع الزر قليلاً للأعلى */
+}
+
+.gold-circle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    /* تدرج لوني ذهبي مطابق للصورة */
+    background: linear-gradient(135deg, #e3c67b, #cba44c); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.4rem;
+    /* توهج ذهبي حول الزر وإضاءة داخلية */
+    box-shadow: 0 6px 20px rgba(203, 164, 76, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+}
+
+/* تأثير خفيف عند النقر أو التمرير على الأيقونات العادية */
+.nav-item:not(.center-action):hover .icon {
+    background-color: #dfdcd1;
+    transform: scale(1.05);
+}/* =========================================
+   10. الوظائف التفاعلية والنوافذ المنبثقة
+========================================== */
+
+/* تغيير لون القلب ليكون أحمر ومعبأ */
+.heart-active {
+    color: #e74c3c !important;
+}
+
+/* خلفية النافذة المنبثقة للموقع */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* إظهار النافذة */
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* محتوى النافذة المنبثقة (تصميم متناسق مع البطاقات) */
+.modal-content {
+    background: #fcfaf6;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    width: 80%;
+    max-width: 320px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+/* زر إغلاق النافذة */
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #8c8877;
+    line-height: 1;
+}
+
+/* زر التوجيه للخرائط */
+.map-link {
+    display: inline-block;
+    background: linear-gradient(135deg, #e3c67b, #cba44c);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(203, 164, 76, 0.3);
+}
+/* =========================================
+   11. قسم قصتنا (المنسدل الملكي المطور)
+========================================== */
+
+.story-section {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(116, 81, 123, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* حاوية الصورة وعنوان القسم */
+.story-header {
+    cursor: pointer;
+    position: relative;
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+}
+
+.story-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.story-img {
+    width: 100%;
+    height: 150%;
+    object-fit: cover;
+    filter: brightness(0.65) contrast(1.1); /* تحسين تباين الصورة */
+    transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.story-header:hover .story-img {
+    transform: scale(1.1); /* حركة زووم سينمائية */
+}
+
+/* النصوص فوق الصورة مع تأثير التوهج */
+.story-overlay-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fcfaf6;
+    gap: 15px;
+    background: linear-gradient(to bottom, transparent, rgba(134, 123, 57, 0.4));
+}
+
+.story-overlay-title h2 {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 2.8rem;
+    font-weight: 500;
+    margin: 0;
+    /* تأثير التوهج النبضي المطور */
+    animation: story-glow-pulse 2.5s infinite ease-in-out;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes story-glow-pulse {
+    0% { 
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+        transform: scale(1);
+    }
+    50% { 
+        text-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 40px rgba(212, 175, 55, 0.5);
+        transform: scale(1.03);
+    }
+    100% { 
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+        transform: scale(1);
+    }
+}
+
+#story-arrow {
+    font-size: 1.8rem;
+    color: var(--gold-color, #D4AF37);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+/* المحتوى المخفي في البداية */
+.story-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* حالة الفتح */
+.story-section.open .story-content {
+    max-height: 1200px;
+    padding: 40px 25px;
+}
+
+.story-section.open #story-arrow {
+    transform: rotate(180deg) translateY(5px);
+    color: #fff;
+}
+
+/* تنسيق الخط الزمني الداخلي للقصة */
+.story-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-right: 25px;
+}
+
+.story-timeline::before {
+    content: '';
+    position: absolute;
+    right: 6px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--text-dark, #74517B), var(--gold-color, #D4AF37));
+    opacity: 0.3;
+}
+
+.story-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.story-item:hover {
+    transform: translateX(-5px);
+}
+
+.story-date {
+    font-size: 0.9rem;
+    color: var(--text-dark, #74517B);
+    width: 100px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.story-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #fff;
+    border: 2px solid var(--text-dark, #74517B);
+    border-radius: 50%;
+    position: absolute;
+    right: 1px;
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(116, 81, 123, 0.2);
+}
+
+.story-item:last-child .story-dot {
+    background-color: var(--gold-color, #D4AF37);
+    border-color: #fff;
+    width: 14px;
+    height: 14px;
+    right: 0px;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+.story-text {
+    font-size: 1rem;
+    color: #4A4A4A;
+    font-weight: 500;
+    margin-right: 30px;
+    line-height: 1.6;
+}
+.qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.qr-image {
+    max-width: 200px; /* أو الحجم الذي تراه مناسباً */
+    height: auto;
+    display: block;
+}
+
+/* لضمان تناسق التسميات في الشريط السفلي */
+.bottom-nav .nav-item .label {
+    font-size: 11px; /* قد تحتاج لتصغير الخط قليلاً إذا زاد عدد الأزرار */
+    margin-top: 2px;
+}
